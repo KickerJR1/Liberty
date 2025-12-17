@@ -1,0 +1,14 @@
+Must remove the phpstan folder and references to it.
+
+
+
+Found only a few real references (outside vendor/cache):
+
+composer.json: dev dependency phpstan/phpstan.
+composer.lock: locked package and metadata.
+phpstan.neon.dist: PHPStan config (sets tmpDir: var/phpstan).
+Caches/artifacts:
+
+var/phpstan/** (cache/resultCache.php).
+vendor/bin/phpstan* and vendor/phpstan/phpstan/** (tool itself pulled in by composer).
+No other project files, configs, or CI scripts reference PHPStan.

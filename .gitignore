@@ -1,0 +1,12 @@
+/vendor/
+/node_modules/
+/.env
+.env.*
+/storage/logs/*
+/storage/cache/*
+/public/uploads/*
+/assets/uploads/*
+*.log
+*.cache
+.DS_Store
+.vscode/

@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS `calendar_events` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `category_id` BIGINT UNSIGNED NOT NULL,
+    `title` VARCHAR(255) NOT NULL,
+    `description` MEDIUMTEXT NULL,
+    `location` VARCHAR(255) NULL,
+    `start_at` DATETIME NOT NULL,
+    `end_at` DATETIME NOT NULL,
+    `all_day` TINYINT(1) NOT NULL DEFAULT 0,
+    `visibility` ENUM('public','private') NOT NULL DEFAULT 'public',
+    `recurrence_type` ENUM('none','daily','weekly','monthly','yearly') NOT NULL DEFAULT 'none',
+    `recurrence_interval` INT NOT NULL DEFAULT 1,
+    `recurrence_weekdays` VARCHAR(50) NULL,
+    `recurrence_ends_on` ENUM('never','date','count') NOT NULL DEFAULT 'never',
+    `recurrence_until` DATE NULL,
+    `recurrence_count` INT NULL,
+    `is_deleted` TINYINT(1) NOT NULL DEFAULT 0,
+    `created_by` INT NULL,
+    `updated_by` INT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    `deleted_at` DATETIME NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_calendar_events_category` (`category_id`),
+    KEY `idx_calendar_events_start` (`start_at`),
+    KEY `idx_calendar_events_end` (`end_at`),
+    CONSTRAINT `fk_calendar_events_category`
+        FOREIGN KEY (`category_id`) REFERENCES `calendar_categories` (`id`)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

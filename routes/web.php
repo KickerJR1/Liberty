@@ -1,0 +1,333 @@
+<?php
+/**
+ * This file is part of the Liberty Baptist application.
+ *
+ * This code was generated with the help and grace of God.
+ *
+ * @package  Routes
+ * @brief    Route definitions for the application.
+ */
+
+use App\Controllers\Admin\AclController;
+use App\Controllers\Admin\AdminLogController;
+use App\Controllers\Admin\BannerController;
+use App\Controllers\Admin\DeveloperController;
+use App\Controllers\Admin\MenuController;
+use App\Controllers\Admin\PasswordController;
+use App\Controllers\Admin\PasswordPolicyController;
+use App\Controllers\Admin\ErrorLogController;
+use App\Controllers\Admin\RoleController;
+use App\Controllers\Admin\TwoFactorController as AdminTwoFactorController;
+use App\Controllers\Admin\UserManagerController;
+use App\Controllers\Admin\UsersController;
+use App\Controllers\Admin\SettingsController;
+use App\Controllers\Admin\AccountRequestController;
+use App\Controllers\Admin\EmailController;
+use App\Controllers\Admin\UpdatesController as AdminUpdatesController;
+use App\Controllers\Admin\LoginActivityController;
+use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\DataController;
+use App\Controllers\Admin\AuditLogController;
+use App\Controllers\Admin\EmailLogController;
+use App\Controllers\Admin\CalendarCategoryController;
+use App\Controllers\Admin\CalendarEventController;
+use App\Controllers\Admin\MinistryController as AdminMinistryController;
+use App\Controllers\Admin\MissionaryController as AdminMissionaryController;
+use App\Controllers\Admin\SessionMonitorController;
+use App\Controllers\Admin\FormBuilderController;
+use App\Controllers\Admin\FormSubmissionController;
+use App\Controllers\Admin\AIFormAssistantController;
+use App\Controllers\Admin\AboutController as AdminAboutController;
+use App\Controllers\Admin\BeliefController as AdminBeliefController;
+use App\Controllers\Admin\AnalyticsController;
+use App\Controllers\Admin\KeeperDefaultController;
+use App\Controllers\Admin\PhotoLibraryController;
+use App\Controllers\Admin\PastorOfficeHoursController;
+use App\Controllers\Admin\PastorCalendarController;
+use App\Controllers\Admin\CountryController;
+use App\Controllers\CalendarController;
+use App\Controllers\Admin\HomeCarouselController;
+use App\Controllers\Admin\HomeIntroController;
+use App\Controllers\AuthController;
+use App\Controllers\PastorAppointmentController;
+use App\Controllers\Pastor\NewsController as PastorNewsController;
+use App\Controllers\Admin\PastorAppointmentAdminController;
+use App\Controllers\RegistrationController;
+use App\Controllers\HomeController;
+use App\Controllers\MinistryController;
+use App\Controllers\MissionaryController;
+use App\Controllers\AboutController;
+use App\Controllers\BeliefController;
+use App\Controllers\PrayerRequestController;
+use App\Controllers\KeeperController;
+use App\Controllers\BibleController;
+use App\Controllers\PageController;
+use App\Controllers\PhotoAlbumController;
+use App\Controllers\ProfileController;
+use App\Controllers\UserPreferenceController;
+use App\Controllers\PasswordResetController;
+use App\Controllers\TwoFactorController as UserTwoFactorController;
+use App\Controllers\Public\ContactController;
+use App\Controllers\SessionController;
+use App\Controllers\UpdatesController;
+use App\Controllers\Pastor\PrayerRequestController as PastorPrayerRequestController;
+use App\Controllers\Pastor\BibleAnalyticsController;
+use App\Controllers\FormRenderController;
+use App\Core\App;
+
+return static function (App $app): void {
+    $router = $app->router();
+
+    $router->match(['GET', 'POST'], '/', [HomeController::class, 'index']);
+    $router->match(['GET', 'POST'], '/login', [AuthController::class, 'login']);
+    $router->get('/logout', [AuthController::class, 'logout']);
+    $router->match(['GET', 'POST'], '/profile', [ProfileController::class, 'show']);
+    $router->match(['GET', 'POST'], '/profile/preferences', [UserPreferenceController::class, 'edit']);
+    $router->post('/prayer-requests', [PrayerRequestController::class, 'store']);
+    $router->get('/keepers', [KeeperController::class, 'index']);
+    $router->post('/keepers/weeks', [KeeperController::class, 'storeWeek']);
+    $router->post('/keepers/weeks/{id}/update', [KeeperController::class, 'updateWeek']);
+    $router->post('/keepers/weeks/{id}/delete', [KeeperController::class, 'deleteWeek']);
+    $router->post('/keepers/weeks/{id}/duplicate', [KeeperController::class, 'duplicateWeek']);
+    $router->post('/keepers/assignments', [KeeperController::class, 'storeAssignment']);
+    $router->post('/keepers/assignments/{id}/update', [KeeperController::class, 'updateAssignment']);
+    $router->post('/keepers/assignments/{id}/delete', [KeeperController::class, 'deleteAssignment']);
+    $router->match(['GET', 'POST'], '/two-factor/setup', [UserTwoFactorController::class, 'setup']);
+    $router->match(['GET', 'POST'], '/two-factor/verify', [UserTwoFactorController::class, 'verify']);
+    $router->match(['GET', 'POST'], '/register', [RegistrationController::class, 'requestAccess']);
+    $router->get('/register/verify', [RegistrationController::class, 'verify']);
+    $router->match(['GET', 'POST'], '/forgot-password', [PasswordResetController::class, 'request']);
+    $router->match(['GET', 'POST'], '/reset-password', [PasswordResetController::class, 'reset']);
+    $router->get('/contact', [ContactController::class, 'index']);
+    $router->post('/contact/send', [ContactController::class, 'send']);
+    $router->post('/session/extend', [SessionController::class, 'extend']);
+    $router->post('/session/sidebar-updates', [SessionController::class, 'updatesVisibility']);
+    $router->get('/session/sidebar-updates/count', [SessionController::class, 'updatesCount']);
+    $router->post('/session/quick-stats', [SessionController::class, 'quickStatsVisibility']);
+    $router->get('/photos', [PhotoAlbumController::class, 'index']);
+    $router->post('/photos', [PhotoAlbumController::class, 'store']);
+    $router->post('/photos/download', [PhotoAlbumController::class, 'download']);
+    $router->get('/updates', [UpdatesController::class, 'index']);
+    $router->post('/updates/{id}/acknowledge', [UpdatesController::class, 'acknowledge']);
+    $router->post('/updates/acknowledge-all', [UpdatesController::class, 'acknowledgeAll']);
+    $router->get('/ministries', [MinistryController::class, 'index']);
+    $router->get('/missionaries', [MissionaryController::class, 'index']);
+    $router->get('/about', [AboutController::class, 'index']);
+    $router->get('/beliefs', [BeliefController::class, 'index']);
+
+    $router->get('/pages/{slug}', [PageController::class, 'show']);
+
+    $router->get('/admin', [DashboardController::class, 'index']);
+    $router->get('/admin/dashboard', [DashboardController::class, 'index']);
+    $router->get('/admin/dashboard/data', [DashboardController::class, 'data']);
+    $router->match(['GET', 'POST'], '/admin/users', [UsersController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/user-manager', [UserManagerController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/user_manager', [UserManagerController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/settings', [SettingsController::class, 'index']);
+    $router->post('/admin/settings/layout', [SettingsController::class, 'saveLayout']);
+    $router->post('/admin/email/test', [SettingsController::class, 'testMail']);
+
+    $router->match(['GET', 'POST'], '/admin/password-reset', [PasswordController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/reset_password', [PasswordController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/password-policy', [PasswordPolicyController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/password_policy', [PasswordPolicyController::class, 'index']);
+
+    $router->match(['GET', 'POST'], '/admin/banners', [BannerController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/upload_banner', [BannerController::class, 'index']);
+
+    $router->get('/admin/menu', [MenuController::class, 'index']);
+    $router->get('/admin/change_menu', [MenuController::class, 'index']);
+    $router->get('/admin/change_menu/list', [MenuController::class, 'list']);
+    $router->post('/admin/change_menu/create', [MenuController::class, 'store']);
+    $router->post('/admin/change_menu/{id}/update', [MenuController::class, 'update']);
+    $router->post('/admin/change_menu/{id}/delete', [MenuController::class, 'destroy']);
+    $router->post('/admin/change_menu/reorder', [MenuController::class, 'reorder']);
+    $router->post('/admin/change_menu/sync-acl', [MenuController::class, 'syncAcl']);
+
+    $router->match(['GET', 'POST'], '/admin/roles', [RoleController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/role_manager', [RoleController::class, 'index']);
+
+    $router->match(['GET', 'POST'], '/admin/acl', [AclController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/acl_manager', [AclController::class, 'index']);
+
+    $router->match(['GET', 'POST'], '/admin/logs', [AdminLogController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/admin_log', [AdminLogController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/two-factor', [AdminTwoFactorController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/two_factor', [AdminTwoFactorController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/account-requests', [AccountRequestController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/account_requests', [AccountRequestController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/email', [EmailController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/updates', [AdminUpdatesController::class, 'index']);
+    $router->get('/calendar', [CalendarController::class, 'index']);
+    $router->get('/calendar/events', [CalendarController::class, 'events']);
+    $router->post('/calendar/preferences', [CalendarController::class, 'savePreferences']);
+    $router->post('/calendar/events/{id}/move', [CalendarController::class, 'moveEvent']);
+    $router->get('/admin/calendar/categories', [CalendarCategoryController::class, 'index']);
+    $router->post('/admin/calendar/categories', [CalendarCategoryController::class, 'store']);
+    $router->post('/admin/calendar/categories/{id}/update', [CalendarCategoryController::class, 'update']);
+    $router->post('/admin/calendar/categories/{id}/delete', [CalendarCategoryController::class, 'destroy']);
+    $router->get('/admin/ministries', [AdminMinistryController::class, 'index']);
+    $router->get('/admin/ministries/{id}/edit', [AdminMinistryController::class, 'edit']);
+    $router->post('/admin/ministries', [AdminMinistryController::class, 'store']);
+    $router->post('/admin/ministries/{id}/update', [AdminMinistryController::class, 'update']);
+    $router->post('/admin/ministries/{id}/delete', [AdminMinistryController::class, 'destroy']);
+    $router->post('/admin/ministries/reorder', [AdminMinistryController::class, 'reorder']);
+    $router->get('/admin/ministries/events/{id}/edit', [AdminMinistryController::class, 'editEvent']);
+    $router->post('/admin/ministries/events', [AdminMinistryController::class, 'storeEvent']);
+    $router->post('/admin/ministries/events/{id}/update', [AdminMinistryController::class, 'updateEvent']);
+    $router->post('/admin/ministries/events/{id}/delete', [AdminMinistryController::class, 'destroyEvent']);
+    $router->post('/admin/ministries/events/{id}/toggle', [AdminMinistryController::class, 'toggleEventVisibility']);
+    $router->get('/admin/photos', [PhotoLibraryController::class, 'index']);
+    $router->post('/admin/photos', [PhotoLibraryController::class, 'storePhoto']);
+    $router->get('/admin/photos/albums/{id}/edit', [PhotoLibraryController::class, 'editAlbum']);
+    $router->post('/admin/photos/albums', [PhotoLibraryController::class, 'storeAlbum']);
+    $router->post('/admin/photos/albums/{id}/update', [PhotoLibraryController::class, 'updateAlbum']);
+    $router->post('/admin/photos/albums/{id}/delete', [PhotoLibraryController::class, 'deleteAlbum']);
+    $router->get('/admin/photos/categories/{id}/edit', [PhotoLibraryController::class, 'editCategory']);
+    $router->post('/admin/photos/categories', [PhotoLibraryController::class, 'storeCategory']);
+    $router->post('/admin/photos/categories/{id}/update', [PhotoLibraryController::class, 'updateCategory']);
+    $router->post('/admin/photos/categories/{id}/delete', [PhotoLibraryController::class, 'deleteCategory']);
+    $router->get('/admin/photos/{id}/edit', [PhotoLibraryController::class, 'editPhoto']);
+    $router->post('/admin/photos/{id}/update', [PhotoLibraryController::class, 'updatePhoto']);
+    $router->post('/admin/photos/{id}/delete', [PhotoLibraryController::class, 'deletePhoto']);
+    $router->get('/admin/missionaries', [AdminMissionaryController::class, 'index']);
+    $router->get('/admin/missionaries/{id}/edit', [AdminMissionaryController::class, 'edit']);
+    $router->post('/admin/missionaries', [AdminMissionaryController::class, 'store']);
+    $router->post('/admin/missionaries/{id}/update', [AdminMissionaryController::class, 'update']);
+    $router->post('/admin/missionaries/{id}/delete', [AdminMissionaryController::class, 'destroy']);
+    $router->post('/admin/missionaries/{id}/letters', [AdminMissionaryController::class, 'storeLetter']);
+    $router->post('/admin/missionaries/{missionaryId}/letters/{letterId}/update', [AdminMissionaryController::class, 'updateLetter']);
+    $router->post('/admin/missionaries/{missionaryId}/letters/{letterId}/delete', [AdminMissionaryController::class, 'deleteLetter']);
+    $router->post('/admin/missionaries/{missionaryId}/letters/reorder', [AdminMissionaryController::class, 'reorderLetters']);
+    $router->get('/admin/countries', [CountryController::class, 'index']);
+    $router->post('/admin/countries', [CountryController::class, 'store']);
+    $router->post('/admin/countries/{id}/update', [CountryController::class, 'update']);
+    $router->post('/admin/countries/{id}/delete', [CountryController::class, 'destroy']);
+    $router->get('/admin/about', [AdminAboutController::class, 'index']);
+    $router->get('/admin/about/{id}/edit', [AdminAboutController::class, 'edit']);
+    $router->post('/admin/about', [AdminAboutController::class, 'store']);
+    $router->post('/admin/about/{id}/update', [AdminAboutController::class, 'update']);
+    $router->post('/admin/about/{id}/delete', [AdminAboutController::class, 'destroy']);
+    $router->get('/admin/beliefs', [AdminBeliefController::class, 'index']);
+    $router->get('/admin/beliefs/{id}/edit', [AdminBeliefController::class, 'edit']);
+    $router->post('/admin/beliefs', [AdminBeliefController::class, 'store']);
+    $router->post('/admin/beliefs/{id}/update', [AdminBeliefController::class, 'update']);
+    $router->post('/admin/beliefs/{id}/delete', [AdminBeliefController::class, 'destroy']);
+    $router->get('/admin/analytics', [AnalyticsController::class, 'index']);
+    $router->get('/admin/about', [AdminAboutController::class, 'index']);
+    $router->get('/admin/about/{id}/edit', [AdminAboutController::class, 'edit']);
+    $router->post('/admin/about', [AdminAboutController::class, 'store']);
+    $router->post('/admin/about/{id}/update', [AdminAboutController::class, 'update']);
+    $router->post('/admin/about/{id}/delete', [AdminAboutController::class, 'destroy']);
+    $router->get('/admin/sessions/active', [SessionMonitorController::class, 'index']);
+    $router->get('/admin/sessions/active/data', [SessionMonitorController::class, 'data']);
+    $router->post('/admin/sessions/terminate', [SessionMonitorController::class, 'terminate']);
+    $router->post('/admin/sessions/lock', [SessionMonitorController::class, 'lockUser']);
+    $router->post('/admin/sessions/unlock', [SessionMonitorController::class, 'unlockUser']);
+    $router->get('/admin/calendar/events', [CalendarEventController::class, 'index']);
+    $router->get('/admin/calendar/events/create', [CalendarEventController::class, 'create']);
+    $router->post('/admin/calendar/events', [CalendarEventController::class, 'store']);
+    $router->get('/admin/calendar/events/{id}/edit', [CalendarEventController::class, 'edit']);
+    $router->post('/admin/calendar/events/{id}/update', [CalendarEventController::class, 'update']);
+    $router->post('/admin/calendar/events/{id}/delete', [CalendarEventController::class, 'destroy']);
+    $router->match(['GET', 'POST'], '/admin/home-carousel', [HomeCarouselController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/home-intro', [HomeIntroController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/error-logs', [ErrorLogController::class, 'index']);
+    $router->get('/admin/audit-log', [AuditLogController::class, 'index']);
+    $router->get('/admin/audit-log/data', [AuditLogController::class, 'data']);
+    $router->match(['GET', 'POST'], '/admin/email-log', [EmailLogController::class, 'index']);
+    $router->get('/admin/login-activity', [LoginActivityController::class, 'index']);
+    $router->get('/admin/pastor/office-hours', [\App\Controllers\Admin\PastorOfficeHoursController::class, 'index']);
+    $router->get('/admin/pastor/calendar', [\App\Controllers\Admin\PastorCalendarController::class, 'index']);
+    $router->post('/admin/pastor/office-hours/weekly', [PastorOfficeHoursController::class, 'saveWeekly']);
+    $router->post('/admin/pastor/office-hours/override', [PastorOfficeHoursController::class, 'addOverride']);
+    $router->post('/admin/pastor/office-hours/override/delete', [PastorOfficeHoursController::class, 'deleteOverride']);
+    $router->post('/admin/pastor/office-hours/blockout', [PastorOfficeHoursController::class, 'addBlockout']);
+    $router->post('/admin/pastor/office-hours/blockout/delete', [PastorOfficeHoursController::class, 'deleteBlockout']);
+    $router->get('/admin/data/{resource}', [DataController::class, 'index']);
+    $router->get('/admin/data/{resource}/{id}', [DataController::class, 'show']);
+    $router->post('/admin/data/{resource}', [DataController::class, 'store']);
+    $router->put('/admin/data/{resource}/{id}', [DataController::class, 'update']);
+    $router->delete('/admin/data/{resource}/{id}', [DataController::class, 'destroy']);
+    $router->get('/pastor/appointment', [PastorAppointmentController::class, 'index']);
+    $router->get('/pastor/appointment/slots', [PastorAppointmentController::class, 'slots']);
+    $router->post('/pastor/appointment', [PastorAppointmentController::class, 'submit']);
+    $router->match(['GET','POST'], '/pastor/appointment/respond', [PastorAppointmentController::class, 'respond']);
+    $router->get('/pastor/appointments/pending', [PastorAppointmentAdminController::class, 'pendingPage']);
+    $router->get('/pastor/appointments/unaccepted', [PastorAppointmentAdminController::class, 'unaccepted']);
+    $router->get('/pastor/appointments/count', [PastorAppointmentAdminController::class, 'count']);
+    $router->post('/pastor/appointments/update', [PastorAppointmentAdminController::class, 'updateStatus']);
+    $router->get('/pastor/news', [PastorNewsController::class, 'index']);
+    $router->get('/pastor/news/create', [PastorNewsController::class, 'create']);
+    $router->post('/pastor/news/create', [PastorNewsController::class, 'create']);
+    $router->get('/pastor/news/{slug}', [PastorNewsController::class, 'show']);
+    $router->match(['GET','POST'], '/pastor/news/{id}/edit', [PastorNewsController::class, 'edit']);
+    $router->post('/pastor/news/{id}/delete', [PastorNewsController::class, 'delete']);
+    $router->post('/pastor/news/{id}/publish', [PastorNewsController::class, 'publish']);
+    $router->post('/pastor/news/{id}/unpublish', [PastorNewsController::class, 'unpublish']);
+    $router->get('/pastor/prayer-requests', [PastorPrayerRequestController::class, 'index']);
+    $router->get('/pastor/prayer-requests/export', [PastorPrayerRequestController::class, 'export']);
+    $router->post('/pastor/prayer-requests/{id}/ack', [PastorPrayerRequestController::class, 'acknowledge']);
+    $router->get('/pastor/bible-analytics', [BibleAnalyticsController::class, 'index']);
+    $router->get('/admin/keepers/defaults', [KeeperDefaultController::class, 'index']);
+    $router->post('/admin/keepers/defaults', [KeeperDefaultController::class, 'store']);
+    $router->post('/admin/keepers/defaults/{id}/update', [KeeperDefaultController::class, 'update']);
+    $router->post('/admin/keepers/defaults/{id}/delete', [KeeperDefaultController::class, 'destroy']);
+
+    // Forms module (builder + hosting)
+    $router->get('/admin/forms', [FormBuilderController::class, 'index']);
+    $router->get('/admin/forms/create', [FormBuilderController::class, 'create']);
+    $router->post('/admin/forms', [FormBuilderController::class, 'store']);
+    $router->get('/admin/forms/{id}/edit', [FormBuilderController::class, 'edit']);
+    $router->post('/admin/forms/{id}/update', [FormBuilderController::class, 'update']);
+    $router->post('/admin/forms/{id}/clone', [FormBuilderController::class, 'cloneForm']);
+    $router->post('/admin/forms/{id}/archive', [FormBuilderController::class, 'archive']);
+    $router->get('/admin/forms/{formId}/submissions', [FormSubmissionController::class, 'listing']);
+    $router->get('/admin/forms/submissions/{id}', [FormSubmissionController::class, 'show']);
+    $router->get('/admin/forms/{formId}/export', [FormSubmissionController::class, 'export']);
+    $router->get('/admin/forms/{formId}/export-excel', [FormSubmissionController::class, 'exportExcel']);
+    $router->post('/admin/forms/ai/suggest', [AIFormAssistantController::class, 'suggestFields']);
+
+    $router->match(['GET', 'POST'], '/admin/developer-reset', [DeveloperController::class, 'index']);
+    $router->match(['GET', 'POST'], '/admin/developer_reset', [DeveloperController::class, 'index']);
+
+    // Public/private form rendering
+    $router->get('/forms', [FormRenderController::class, 'index']);
+    $router->get('/forms/{slug}', [FormRenderController::class, 'show']);
+    $router->post('/forms/{slug}/submit', [FormRenderController::class, 'submit']);
+
+    // Support request
+    $router->post('/support/request', [\App\Controllers\SupportRequestController::class, 'store']);
+
+    $router->get('/bible', [BibleController::class, 'index']);
+    $router->post('/bible/notes', [BibleController::class, 'storeNote']);
+    $router->post('/bible/notes/{id}/delete', [BibleController::class, 'deleteNote']);
+    $router->post('/bible/bookmarks', [BibleController::class, 'storeBookmark']);
+    $router->post('/bible/bookmarks/{id}/delete', [BibleController::class, 'deleteBookmark']);
+    $router->post('/bible/bookmarks/{id}/edit', [BibleController::class, 'updateBookmark']);
+    $router->get('/bible/adventures', [\App\Controllers\BibleGamesController::class, 'index']);
+    $router->get('/bible/adventures/assignments', [\App\Controllers\BibleGamesController::class, 'assignments']);
+    $router->post('/bible/adventures/assignments', [\App\Controllers\BibleGamesController::class, 'storeAssignment']);
+    $router->get('/bible/adventures/play/{mode}', [\App\Controllers\BibleGamesController::class, 'play']);
+    $router->post('/bible/adventures/attempt', [\App\Controllers\BibleGamesController::class, 'attempt']);
+    $router->get('/bible/adventures/dashboards', [\App\Controllers\BibleGamesController::class, 'dashboards']);
+    $router->get('/bible/adventures/progress', [\App\Controllers\BibleGamesController::class, 'progress']);
+    $router->get('/bible/adventures/attempts-export', [\App\Controllers\BibleGamesController::class, 'attemptsExport']);
+    $router->get('/bible/adventures/chapters/{bookId}', [\App\Controllers\BibleGamesController::class, 'chapters']);
+    $router->get('/bible/adventures/verses/{bookId}/{chapter}', [\App\Controllers\BibleGamesController::class, 'verses']);
+    // Book Order game
+    $router->get('/games/book-order', [\App\Controllers\BibleGamesController::class, 'bookOrder']);
+    // Alias for legacy/menu link
+    $router->get('/bible/adventures/book-order', [\App\Controllers\BibleGamesController::class, 'bookOrder']);
+    $router->post('/games/book-order/start', [\App\Controllers\BibleGamesController::class, 'bookOrderStart']);
+    $router->post('/games/book-order/submit', [\App\Controllers\BibleGamesController::class, 'bookOrderSubmit']);
+    $router->get('/bible/adventures/book-order/admin', [\App\Controllers\BibleGamesController::class, 'bookOrderAdmin']);
+    $router->post('/bible/adventures/book-order/configs', [\App\Controllers\BibleGamesController::class, 'bookOrderStoreConfig']);
+    $router->post('/bible/adventures/book-order/configs/{id}/update', [\App\Controllers\BibleGamesController::class, 'bookOrderUpdateConfig']);
+    $router->post('/bible/adventures/book-order/configs/{id}/toggle', [\App\Controllers\BibleGamesController::class, 'bookOrderToggleConfig']);
+    $router->get('/bible/adventures/book-order/results', [\App\Controllers\BibleGamesController::class, 'bookOrderResults']);
+
+    $router->post('/bible/progress', [BibleController::class, 'updateProgress']);
+    $router->post('/bible/ai-search', [BibleController::class, 'aiSearch']);
+    $router->get('/{slug}', [PageController::class, 'show']);
+};

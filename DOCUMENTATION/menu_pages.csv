@@ -1,0 +1,33 @@
+Area,Page,Path
+Public,Home,/
+Public,Login,/login
+Public,Logout,/logout
+Public,My Profile,/profile
+Public,Two-Factor Setup,/two-factor/setup
+Public,Two-Factor Verify,/two-factor/verify
+Public,Register,/register
+Public,Registration Verify,/register/verify
+Public,Contact,/contact
+Public,Updates,/updates
+Public,Dynamic Page,/pages/{slug}
+Admin,Admin Landing,/admin
+Admin,User Directory,/admin/users
+Admin,User Manager,/admin/user-manager
+Admin,Site Settings,/admin/settings
+Admin,Password Reset Queue,/admin/password-reset
+Admin,Password Policy,/admin/password-policy
+Admin,Banner Manager,/admin/banners
+Admin,Menu Manager,/admin/menu
+Admin,Role Manager,/admin/roles
+Admin,ACL Manager,/admin/acl
+Admin,Admin Logs,/admin/logs
+Admin,Admin Two-Factor,/admin/two-factor
+Admin,Account Requests,/admin/account-requests
+Admin,Send Email,/admin/email
+Admin,Updates Manager,/admin/updates
+Admin,Developer Utilities,/admin/developer-reset
+Admin,Error Analytics,/admin/error-logs
+Admin,Login Activity,/admin/login-activity
+Admin,Dashboard,/admin/dashboard
+Admin,Audit Log,/admin/audit-log
+Admin,Email History,/admin/email-log
